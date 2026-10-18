@@ -6,6 +6,7 @@
     <Product>GW192A Thermal Camera Viewer</Product>
     <Title>GW192A Thermal Camera Viewer</Title>
     <Description>Windows thermal camera viewer for GW192A with calibrated temperatures and min/max tracking.</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
@@ -24,6 +25,7 @@
     <InternalsVisibleTo Include="GW192A.ThermalCameraViewer.Tests" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../third-party/XbrzSharp-LICENSE.txt" Link="XbrzSharp-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="$(PkgDirectShowLib_Standard)/LICENSE" Link="DirectShowLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />

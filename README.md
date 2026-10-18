@@ -67,5 +67,12 @@ Publishing produces one framework-dependent Windows x64 executable. It does
 not bundle .NET. Include the accompanying dependency license notices when
 distributing it. Tests run without camera hardware.
 
-See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for dependency licenses and
-[RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) for distribution requirements.
+## License
+
+GW192A Thermal Camera Viewer is licensed under the
+[GNU General Public License version 3 only (GPL-3.0-only)](LICENSE).
+It is distributed without any warranty. Third-party components retain their
+respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Distributing binaries requires providing the corresponding source and other
+materials required by the applicable licenses, not just the license notices.
