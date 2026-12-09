@@ -6,6 +6,7 @@
     <Product>GW192A Thermal Camera Viewer</Product>
     <Title>GW192A Thermal Camera Viewer</Title>
     <Description>Windows thermal camera viewer for GW192A with calibrated temperatures and min/max tracking.</Description>
+    <Version>0.1.1</Version>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>

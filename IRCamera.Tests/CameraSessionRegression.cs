@@ -32,9 +32,20 @@ internal static class CameraSessionRegression
         retry.Reset();
         retry.Cancel();
         assert(!retry.TryBegin(), "disconnect cancels scheduled calibration work");
-        var device = new CameraDevice("GW192A", "usb#vid_2bdf&pid_0102#camera-a");
-        assert(CameraDeviceSelector.Select([device]) == device, "single camera identity selected once for capture and controls");
-        foreach (var devices in new CameraDevice[][] { [], [device, device with { Path = "usb#vid_2bdf&pid_0102#camera-b" }] })
+        var legacy = new CameraDevice("UVC Camera", @"@device:pnp:\\?\usb#vid_2bdf&pid_0102&mi_00#legacy");
+        var updated = new CameraDevice("UVC Camera", @"@device:pnp:\\?\USB#VID_37B4&PID_0102&MI_00#updated");
+        var other = new CameraDevice("UVC Camera", @"@device:pnp:\\?\usb#vid_37b4&pid_0103&mi_00#other");
+        var sameProduct = other with { Path = @"@device:pnp:\\?\usb#vid_1234&pid_0102#other" };
+        var longerProduct = other with { Path = @"@device:pnp:\\?\usb#vid_37b4&pid_01020#other" };
+        assert(CameraDeviceSelector.Select([other, legacy]) == legacy, "legacy GW192A remains supported");
+        assert(CameraDeviceSelector.Select([sameProduct, updated, other]) == updated, "updated GW192A is selected by USB identity, not display name");
+        foreach (var devices in new CameraDevice[][]
+                 {
+                     [], [other, sameProduct, longerProduct],
+                     [legacy, legacy with { Path = "usb#vid_2bdf&pid_0102#second" }],
+                     [updated, updated with { Path = "usb#vid_37b4&pid_0102#second" }],
+                     [legacy, updated]
+                 })
         {
             try { CameraDeviceSelector.Select(devices); throw new Exception("Ambiguous camera selection accepted"); }
             catch (InvalidOperationException) { assert(true, "missing or ambiguous camera selection is rejected"); }
